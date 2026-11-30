@@ -54,7 +54,7 @@ namespace aff
 {
 
 /*******************************************************************************
- * Reachy Mini head client for ReachyDriver.py
+ * Reachy Mini client for ReachyDriver.py
  ******************************************************************************/
 class ReachyComponent : public ComponentBase, public RoboNetworkInterface
 {
@@ -67,10 +67,16 @@ public:
                   bool quitDriverOnExit=true)
     : ComponentBase(parent), RoboNetworkInterface(otherRecv, otherSend, dt_commands, quitDriverOnExit)
   {
-    // Driver indices 0, 1 and 2 are yaw, pitch and roll, respectively.
+    // Use the same joint order as ReachyDriver.py.
     jntNameIdPairs.emplace_back("ptu_pan_joint"+suffix);
     jntNameIdPairs.emplace_back("ptu_tilt_joint"+suffix);
     jntNameIdPairs.emplace_back("ptu_roll_joint"+suffix);
+    jntNameIdPairs.emplace_back("right_antenna"+suffix);
+    jntNameIdPairs.emplace_back("left_antenna"+suffix);
+    jntNameIdPairs.emplace_back("yaw_body"+suffix);
+    jntNameIdPairs.emplace_back("x"+suffix);
+    jntNameIdPairs.emplace_back("y"+suffix);
+    jntNameIdPairs.emplace_back("z"+suffix);
 
     subscribe("Start", &RoboNetworkInterface::start);
     subscribe("Stop", &RoboNetworkInterface::stop);

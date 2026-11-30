@@ -38,7 +38,6 @@
 #include "PolicySkeletonComponent.h"
 #include "PolicyHandPoseComponent.h"
 #include "PolicyTrackFrame.h"
-#include "EyeModelIKComponent.h"
 
 #include <EventGui.h>
 
@@ -417,6 +416,18 @@ bool ExampleTeleOp::initGraphics()
     }
 
   }, "SetGazeTarget");
+
+  viewer->setKeyCallback('N', [this](char k)
+  {
+    RLOG(0, "No-gesture");
+    getEntity().publish("StartGesture", std::string("no"), RCS_DEG2RAD(10.0), 5);
+  }, "No-gesture");
+
+  viewer->setKeyCallback('Y', [this](char k)
+  {
+    RLOG(0, "Yes-gesture");
+    getEntity().publish("StartGesture", std::string("yes"), RCS_DEG2RAD(10.0), 5);
+  }, "Yes-gesture");
 
 
   // Broadphase visualization
@@ -833,6 +844,42 @@ public:
 };
 
 RCS_REGISTER_EXAMPLE(ExampleRoboSocial, "A TeleOp", "A social conversation");
+
+
+/*******************************************************************************
+ *
+ ******************************************************************************/
+class ExampleReachyMini : public ExampleTeleOp
+{
+public:
+
+  ExampleReachyMini() : ExampleReachyMini(0, NULL)
+  {
+  }
+
+  ExampleReachyMini(int argc, char** argv) : ExampleTeleOp(argc, argv)
+  {
+  }
+
+  bool initParameters()
+  {
+    ExampleTeleOp::initParameters();
+    withScene = true;
+    enableRealGraphVisualization = false;
+    inputType = "SkeletonData";
+    noLimits = false;
+    xmlFileName = "c_reachy_mini.xml";
+    dataCollectionXmlFileName = xmlFileName;
+    configDirectory = "config/xml/ReachyMini";
+    addComponentArgument("-landmarks_router -landmarks_connection tcp://*:40000 -landmarks_camera camera_0 ");
+    addComponentArgument("-skeleton_tracking -skeleton_radius 1000 ");
+
+    return true;
+  }
+
+};
+
+RCS_REGISTER_EXAMPLE(ExampleReachyMini, "A TeleOp", "Reachy Mini");
 
 
 

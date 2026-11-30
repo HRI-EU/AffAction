@@ -29,10 +29,17 @@
 
 <Graph>
 
-  <Body name="LeftEyeBase" transform="-0.01 0.06 0.06 0 0 0" />
 
-  <Body name="LeftEyeBall" prev="LeftEyeBase" color="WHITE" >
-    <Joint name="LeftEyeThY" type="RotY" range="90" />
+  <Body name="EyeBase" >
+    <Shape type="FRAME" scale="0.15" />
+  </Body>
+
+  <Body name="LeftEyeBase" >
+    <Shape type="FRAME" scale="0.15" />
+  </Body>
+
+  <Body name="LeftEyeBall" prev="EyeBase" color="WHITE" >
+    <Joint name="LeftEyeThY" type="RotY" range="90" transform="-0.01 0.06 0.06 0 0 0" />
     <Joint name="LeftEyeThZ" type="RotZ" range="90" />
     <Shape type="SPHERE" radius="0.03" graphics="true" distance="false" />
   </Body>
@@ -54,10 +61,12 @@
     <Shape type="SPHERE" radius="0.02" graphics="false" distance="false" color="RED" />
   </Body>
 
-  <Body name="RightEyeBase" transform="-0.01 -0.06 0.06 0 0 0" />
+  <Body name="RightEyeBase" >
+    <Shape type="FRAME" scale="0.15" />
+  </Body>
 
-  <Body name="RightEyeBall" prev="RightEyeBase" color="WHITE" >
-    <Joint name="RightEyeThY" type="RotY" range="90" />
+  <Body name="RightEyeBall" prev="EyeBase" color="WHITE" >
+    <Joint name="RightEyeThY" type="RotY" range="90" transform="-0.01 -0.06 0.06 0 0 0" />
     <Joint name="RightEyeThZ" type="RotZ" range="90" />
     <Shape type="SPHERE" radius="0.03" graphics="true" distance="false" />
   </Body>

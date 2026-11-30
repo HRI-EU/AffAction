@@ -917,7 +917,7 @@ bool IKTeleOp::sendAction(const nlohmann::json& command,
 {
   if (!command.is_object())
   {
-    RLOG_CPP(1, "Expected top-level nlohmann::json object");
+    RLOG_CPP(4, "Expected top-level nlohmann::json object");
     RcsGraph_setState(desired, nullptr, nullptr);
     return false;
   }

@@ -1,0 +1,12 @@
+<Controller xmlns:xi="http://www.w3.org/2001/XInclude" >
+
+   <Graph name="default">
+    <xi:include href="g_reachy_mini.xml"/>
+   </Graph>
+
+
+  <BroadPhase DistanceThreshold="0.001">
+    <Body name="body_down_3dprint"/>
+  </BroadPhase>
+
+</Controller>

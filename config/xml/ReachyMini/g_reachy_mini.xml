@@ -1,4 +1,5 @@
-<Graph resourcePath="${SIT}/Data/RobotMeshes/1.0/data/reachy_mini/urdf/assets" name="default" >
+<Graph xmlns:xi="http://www.w3.org/2001/XInclude"
+       resourcePath="${SIT}/Data/RobotMeshes/1.0/data/reachy_mini/urdf/assets" name="default" >
 
   <Body name="body_foot_3dprint" color="PUREWHITE" >
     <Shape type="FRAME" graphics="true" scale="0.2" />
@@ -6,7 +7,7 @@
   </Body>
 
   <Body name="body_down_3dprint" prev="body_foot_3dprint" color="PUREWHITE" >
-    <Joint name="yaw_body" range="-160 0 160" constraint="true" type="RotZ" transform="0 0 0.0348 0 0 0" torqueLimit="10" speedLimit="458.366236" />
+    <Joint name="yaw_body" range="-160 0 160" type="RotZ" transform="0 0 0.0348 0 0 0" torqueLimit="10" speedLimit="458.366236" weightMetric="0.1" />
     <Shape type="FRAME" graphics="true" scale="0.2" />
     <Shape type="MESH" distance="false" physics="false" graphics="true" transform="0 0 0.195 0 0 -90.180" meshFile="body_down_3dprint.stl" />
     <Shape type="MESH" distance="false" physics="false" graphics="true" transform="0 0 0.195 0 0 -90.180" meshFile="collision/fine/body_top_3dprint_collider_back_0.stl" />
@@ -19,28 +20,60 @@
   </Body>
 
   <Body name="head" prev="body_down_3dprint" color="PUREWHITE" >
-    <Joint name="x" range="-1 0 1" type="TransX" transform="0 0 0.144 0 0 -0.180" />
-    <Joint name="y" range="-1 0 1" type="TransY"  />
-    <Joint name="z" range="-1 0 1" type="TransZ"  />
-    <Joint name="ptu_pan_joint" range="-60 0 60" type="RotZ"  />
-    <Joint name="ptu_roll_joint" range="-60 0 60" type="RotX" transform="0 0 0 0 0 180" />
-    <Joint name="ptu_tilt_joint" range="-60 0 60" type="RotY" transform="0 0 0 0 0 180"  />
+    <Joint name="x" range="-0.05 0 0.05" type="TransX" transform="0 0 0.144 0 0 -0.180" />
+    <Joint name="y" range="-0.05 0 0.05" type="TransY" />
+    <Joint name="z" range="-0.05 0 0.03" type="TransZ" />
+    <Joint name="ptu_pan_joint" range="-60 0 60" type="RotZ" speedLimit="180" />
+    <Joint name="ptu_roll_joint" range="-60 0 60" type="RotX" transform="0 0 0 0 0 180" speedLimit="180" />
+    <Joint name="ptu_tilt_joint" range="-60 0 60" type="RotY" transform="0 0 0 0 0 180" speedLimit="180"  />
     <Shape type="FRAME" graphics="true" scale="0.3" />
     <Shape type="MESH" distance="false" physics="false" graphics="true" transform="0 0 0.05 0 0 90" meshFile="collision/fine/head_one_3dprint_collider_0.stl" />
+    <Shape type="CYLINDER" radius="0.018" length="0.004" graphics="true" transform="0.048 0.032 0.048 0 90 0" color="BLACK_PLASTIC" />
+    <Shape type="CYLINDER" radius="0.022" length="0.004" graphics="true" transform="0.048 -0.032 0.048 0 90 0" color="BLACK_PLASTIC" />
+    <Shape type="BOX" extents="0.004 0.03 0.005" graphics="true" transform="0.048 0 0.048 0 0 0" color="BLACK_PLASTIC" />
+  </Body>
+  
+  <Body name="head_front_glass" prev="head" transform="0.05 0 0.05 0 90 -90" >
+    <Shape type="MESH" meshFile="meshes/hri_description/meshes/head_front_glass.obj" distance="false" physics="false" graphics="untrue"
+	   color="BLUE" transform="0 -0.045 0.025 0 0 0" />
   </Body>
 
-  <Body name="right_antenna" prev="head" color="BLACK_PLASTIC" >
-    <Joint name="right_antenna" range="-180 0 180" type="RotZ" transform="-0.03 0.052 0.07  90 -120 180" torqueLimit="10" speedLimit="458.366236" />
-    <Shape type="FRAME" graphics="true" scale="0.05" />
-    <Shape type="MESH" distance="false" physics="false" graphics="true" transform="0 -0.0588 0.0103 0 180 0" meshFile="antenna.stl" />
-    <Shape type="MESH" distance="false" physics="false" graphics="true" transform="0 0 0.0028 90 0 0" meshFile="antenna_body_3dprint.stl" />
+  <Group prev="head" transform="0 0 0 0 0 0" >
+    <xi:include href="../HRI/g_gazemodel.xml" />
+  </Group>
+  
+
+  <Body name="GazePoint" >
+    <Joint name="gpx" range="-5 1.05 5" type="TransX" speedLimit="2" weightJL="0" weightMetric="5" />
+    <Joint name="gpy" range="-5 0 5"    type="TransY" speedLimit="2" weightJL="0" weightMetric="5" />
+    <Joint name="gpz" range="-5 0.35 5" type="TransZ" speedLimit="2" weightJL="0" weightMetric="5" />
+    <Shape type="SPHERE" radius="0.025" graphics="true" color="GREEN" />
+  </Body>
+
+
+  <Body name="camera_0" noprev="head" color="WHITE" mass="0.5" physics="dynamic" was_rigid_body_joints="0.05 0 0.045  180 90 90" rigid_body_joints="0 0 0.4  180 90 90" >
+    <Shape type="FRAME" scale="0.525" graphics="true" />
   </Body>
 
   <Body name="left_antenna" prev="head" color="BLACK_PLASTIC" >
-    <Joint name="left_antenna" range="-180 0 180" type="RotZ" transform="-0.03 -0.052 0.07 90 -40 180" torqueLimit="10" speedLimit="458.366236" />
+    <Joint name="left_antenna" range="-180 0 180" type="RotZ" transform="-0.03 0.052 0.07  90 -120 180" torqueLimit="10" speedLimit="458.366236" />
     <Shape type="FRAME" graphics="true" scale="0.05" />
     <Shape type="MESH" distance="false" physics="false" graphics="true" transform="0 -0.0588 0.0103 0 180 0" meshFile="antenna.stl" />
     <Shape type="MESH" distance="false" physics="false" graphics="true" transform="0 0 0.0028 90 0 0" meshFile="antenna_body_3dprint.stl" />
   </Body>
+
+  <Body name="right_antenna" prev="head" color="BLACK_PLASTIC" >
+    <Joint name="right_antenna" range="-180 0 180" type="RotZ" transform="-0.03 -0.052 0.07 90 -40 180" torqueLimit="10" speedLimit="458.366236" />
+    <Shape type="FRAME" graphics="true" scale="0.05" />
+    <Shape type="MESH" distance="false" physics="false" graphics="true" transform="0 -0.0588 0.0103 0 180 0" meshFile="antenna.stl" />
+    <Shape type="MESH" distance="false" physics="false" graphics="true" transform="0 0 0.0028 90 0 0" meshFile="antenna_body_3dprint.stl" />
+  </Body>
+
+  
+  <Group prev="aruco_base" name="Felix" color="RED" transform="2 0 0.5 0 0 180" >
+    <xi:include href="../SocialConversation/g_person.xml"/>
+  </Group>
+
+
   
 </Graph>

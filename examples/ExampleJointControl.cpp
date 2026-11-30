@@ -695,7 +695,26 @@ public:
     ExampleJointControl::initParameters();
     xmlFileName = "g_reachy_mini.xml";
     configDirectory = "config/xml/ReachyMini";
-    addComponentArgument("-reachy");
+    addComponentArgument("-reachy -reachy.keepDriverRunning");
+    return true;
+  }
+
+  bool parseArgs(Rcs::CmdLineParser* parser) override
+  {
+    const bool ok = ExampleJointControl::parseArgs(parser);
+    antennaVmax = parser->hasArgument("-vmax") ? vmax : RCS_DEG2RAD(360.0);
+    return ok;
+  }
+
+  bool initGuis() override
+  {
+    if (!ExampleJointControl::initGuis())
+    {
+      return false;
+    }
+
+    jguiC->setJointMaxSpeed("right_antenna", antennaVmax);
+    jguiC->setJointMaxSpeed("left_antenna", antennaVmax);
     return true;
   }
 
@@ -707,6 +726,8 @@ public:
     return str + ExampleJointControl::help();
   }
 
+private:
+  double antennaVmax = RCS_DEG2RAD(360.0);
 };
 
 RCS_REGISTER_EXAMPLE(ExampleReachyGui, "RoboDrivers", "Reachy Mini head with Joint-Gui");

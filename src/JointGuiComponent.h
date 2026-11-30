@@ -97,6 +97,10 @@ public:
    */
   const RcsGraph* getGraph() const;
 
+  /*! \brief Sets the slider filter speed limit for a named joint in SI units.
+   */
+  void setJointMaxSpeed(const char* jointName, double maxSpeed);
+
   /*! \brief Sets the Gui desired joint values to q_goal, and resets the Gui
    *         sliders so that they are consistent with the new values. If q_goal
    *         does not match the dimensions of the internal graph's q-vector,

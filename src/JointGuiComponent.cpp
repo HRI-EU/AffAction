@@ -174,6 +174,17 @@ const RcsGraph* JointGuiComponent::getGraph() const
   return this->guiGraph;
 }
 
+void JointGuiComponent::setJointMaxSpeed(const char* jointName, double maxSpeed)
+{
+  const RcsJoint* joint = RcsGraph_getJointByName(guiGraph, jointName);
+  RCHECK_MSG(joint, "Joint '%s' not found in GUI graph", jointName);
+  RCHECK(maxSpeed>=0.0);
+
+  pthread_mutex_lock(&this->mtx);
+  filt->setMaxVel(maxSpeed, joint->jointIndex);
+  pthread_mutex_unlock(&this->mtx);
+}
+
 void JointGuiComponent::onFilterAndUpdateGui(RcsGraph* from)
 {
 

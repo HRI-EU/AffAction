@@ -697,12 +697,14 @@ bool EyeModelIKComponent::hasEyeModel(const RcsGraph* graph)
   if (!RcsGraph_getBodyByName(graph, rightEyeBallName.c_str()) ||
       !RcsGraph_getBodyByName(graph, leftEyeBallName.c_str()))
   {
+    RLOG_CPP(4, "Missing body for: " << rightEyeBallName << " or " << leftEyeBallName);
     return false;
   }
 
   if (!RcsGraph_getJointByName(graph, panJointName.c_str()) ||
       !RcsGraph_getJointByName(graph, tiltJointName.c_str()))
   {
+    RLOG_CPP(4, "Missing joint for: " << panJointName << " or " << tiltJointName);
     return false;
   }
 

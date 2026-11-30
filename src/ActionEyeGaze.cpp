@@ -412,31 +412,37 @@ bool ActionEyeGaze::hasEyeModel(const RcsGraph* graph)
   bdy = RcsGraph_getBodyByName(graph, getRightGazePointName().c_str());
   if (!bdy)
   {
+    RLOG_CPP(4, "Missing body for: " << getRightGazePointName());
     return false;
   }
   bdy = RcsGraph_getBodyByName(graph, getLeftGazePointName().c_str());
   if (!bdy)
   {
+    RLOG_CPP(4, "Missing body for: " << getLeftGazePointName());
     return false;
   }
   bdy = RcsGraph_getBodyByName(graph, getGazePointName().c_str());
   if (!bdy)
   {
+    RLOG_CPP(4, "Missing body for: " << getGazePointName());
     return false;
   }
   bdy = RcsGraph_getBodyByName(graph, getScreenName().c_str());
   if (!bdy)
   {
+    RLOG_CPP(4, "Missing body for: " << getScreenName());
     return false;
   }
   bdy = RcsGraph_getBodyByName(graph, getRightPupilName().c_str());
   if (!bdy)
   {
+    RLOG_CPP(4, "Missing body for: " << getRightPupilName());
     return false;
   }
   bdy = RcsGraph_getBodyByName(graph, getLeftPupilName().c_str());
   if (!bdy)
   {
+    RLOG_CPP(4, "Missing body for: " << getLeftPupilName());
     return false;
   }
 
