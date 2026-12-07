@@ -745,6 +745,7 @@ std::vector<ComponentBase*> createHardwareComponents(EntityBase& entity,
   {
     const double dt_commands = 0.02;
     std::string other_ip = "localhost";
+    getKeyValuePair<std::string>(argvStrVec, "-cubemars.ip", other_ip);
     std::string otherRecv="tcp://" + other_ip + ":40028";
     std::string otherSend="tcp://" + other_ip + ":40029";
     bool keepDriverOnExit = getKey(argvStrVec, "-cubemars.keepDriverRunning");
