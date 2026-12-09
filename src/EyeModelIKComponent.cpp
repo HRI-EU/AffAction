@@ -181,6 +181,10 @@ EyeModelIKComponent::EyeModelIKComponent(EntityBase* parent, const RcsGraph* gra
   tilt->setAmplitude(RCS_DEG2RAD(20.0));
   headGestures.push_back(std::unique_ptr<HeadIncline>(tilt));
 
+  HeadDown* look_down = new HeadDown("look_down", 3.0, jointIds);
+  look_down->setAmplitude(RCS_DEG2RAD(20.0));
+  headGestures.push_back(std::unique_ptr<HeadDown>(look_down));
+
   // Event subscriptions
   subscribe("PostUpdateGraph", &EyeModelIKComponent::onComputeIK);
   subscribe("InitFromState", &EyeModelIKComponent::onInitFromState);

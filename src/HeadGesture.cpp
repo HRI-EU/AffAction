@@ -257,5 +257,22 @@ std::vector<double> HeadIncline::computePanTilt(double t, double maxSpeed)
   return panTilt;
 }
 
+/******************************************************************************
+ *
+ *****************************************************************************/
+HeadDown::HeadDown(const std::string& gestureName, double duration, std::vector<int> jntIds) :
+  HeadGesture(gestureName, duration, jntIds)
+{
+  numTurns= 1;
+}
+
+std::vector<double> HeadDown::computePanTilt(double t, double maxSpeed)
+{
+  std::vector<double> panTilt(3, 0.0);
+  this->gestureDuration = 4.0;
+  panTilt[1] = this->amplitude * std::sin(1.0/gestureDuration*M_PI * t);
+  return panTilt;
+}
+
 
 }   // namespace aff

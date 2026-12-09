@@ -100,6 +100,15 @@ protected:
   std::vector<double> computePanTilt(double t, double maxSpeed);
 };
 
+class HeadDown : public HeadGesture
+{
+public:
+  HeadDown(const std::string& name, double duration, std::vector<int> jointIds);
+
+protected:
+  std::vector<double> computePanTilt(double t, double maxSpeed);
+};
+
 
 
 }   // namespace aff
